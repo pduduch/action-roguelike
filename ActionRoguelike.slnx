@@ -10,27 +10,24 @@
     <Platform Name="Win64-arm64ec" />
   </Configurations>
   <Folder Name="/Engine/">
-    <Project Path="Intermediate/ProjectFiles/UE5.vcxproj" Id="291ec138-8db1-3799-9bd5-cb9fa4430890">
+    <Project Path="Intermediate/ProjectFiles/UE5.vcxproj" Id="dce705a3-23e4-30f8-a02c-be7324de8d35">
       <BuildType Project="BuiltWithUnrealBuildTool" />
       <Platform Project="Win64" />
       <Build Project="false" />
     </Project>
   </Folder>
   <Folder Name="/Games/">
-    <Project Path="Intermediate/ProjectFiles/ActionRoguelike.vcxproj" Id="7b0e92a5-8cc8-3531-be81-847769051600">
-      <BuildType Solution="DebugGame Editor|Win64" Project="Win64_x64_DebugGame_Editor" />
+    <Project Path="Intermediate/ProjectFiles/ActionRoguelike.vcxproj" Id="03f96ac1-740d-3f3c-a245-fc01cb31c762">
+      <BuildType Solution="DebugGame Editor|Win64" Project="DebugGame_Editor" />
       <BuildType Solution="DebugGame Editor|Win64-arm64" Project="Win64_arm64_DebugGame_Editor" />
       <BuildType Solution="DebugGame Editor|Win64-arm64ec" Project="Win64_arm64ec_DebugGame_Editor" />
-      <BuildType Solution="DebugGame|Win64" Project="Win64_x64_DebugGame" />
       <BuildType Solution="DebugGame|Win64-arm64" Project="Win64_arm64_DebugGame" />
       <BuildType Solution="DebugGame|Win64-arm64ec" Project="Win64_arm64ec_DebugGame" />
-      <BuildType Solution="Development Editor|Win64" Project="Win64_x64_Development_Editor" />
+      <BuildType Solution="Development Editor|Win64" Project="Development_Editor" />
       <BuildType Solution="Development Editor|Win64-arm64" Project="Win64_arm64_Development_Editor" />
       <BuildType Solution="Development Editor|Win64-arm64ec" Project="Win64_arm64ec_Development_Editor" />
-      <BuildType Solution="Development|Win64" Project="Win64_x64_Development" />
       <BuildType Solution="Development|Win64-arm64" Project="Win64_arm64_Development" />
       <BuildType Solution="Development|Win64-arm64ec" Project="Win64_arm64ec_Development" />
-      <BuildType Solution="Shipping|Win64" Project="Win64_x64_Shipping" />
       <BuildType Solution="Shipping|Win64-arm64" Project="Win64_arm64_Shipping" />
       <BuildType Solution="Shipping|Win64-arm64ec" Project="Win64_arm64ec_Shipping" />
       <Platform Project="x64" />
@@ -207,9 +204,6 @@
     </Project>
   </Folder>
   <Folder Name="/Rules/">
-    <Project Path="../../../../../Program Files/Epic Games/UE_5.8/Engine/Intermediate/Build/BuildRulesProjects/MarketplaceRules/MarketplaceRules.csproj">
-      <BuildType Project="Development" />
-    </Project>
     <Project Path="../../../../../Program Files/Epic Games/UE_5.8/Engine/Intermediate/Build/BuildRulesProjects/UE5ProgramRules/UE5ProgramRules.csproj">
       <BuildType Project="Development" />
     </Project>

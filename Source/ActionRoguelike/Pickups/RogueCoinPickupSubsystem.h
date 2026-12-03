@@ -18,15 +18,22 @@ public:
 	
 	void AddCoinPickups(TArray<FVector> NewLocations, TArray<int32> NewAmounts);
 	
+	void RemoveCoinPickup(int32 IndexToRemove);
+	
 	virtual void Tick(float DeltaTime) override;
 
 	virtual TStatId GetStatId() const override
 	{
 		RETURN_QUICK_DECLARE_CYCLE_STAT(RogueCoinPickupSubsystem, STATGROUP_Tickables);
 	}
+	
+	virtual void OnWorldBeginPlay(UWorld& InWorld) override;
 
 protected:
+	UPROPERTY()
+	TObjectPtr<UInstancedStaticMeshComponent> WorldISM;
 	
 	TArray<FVector> CoinLocations;
 	TArray<int32> CoinAmounts;
+	TArray<FPrimitiveInstanceId> MeshIDs;
 };
