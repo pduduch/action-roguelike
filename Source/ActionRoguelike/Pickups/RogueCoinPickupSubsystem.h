@@ -6,6 +6,9 @@
 #include "Subsystems/WorldSubsystem.h"
 #include "RogueCoinPickupSubsystem.generated.h"
 
+class UInstancedStaticMeshComponent;
+class UAudioComponent;
+
 /**
  * 
  */
@@ -30,8 +33,20 @@ public:
 	virtual void OnWorldBeginPlay(UWorld& InWorld) override;
 
 protected:
+
+	void OnPickupMeshLoadComplete(const FSoftObjectPath& SoftObjectPath, UObject* LoadedObject);
+
+	void OnPickupSoundLoadComplete(const FSoftObjectPath& SoftObjectPath, UObject* LoadedObject);
+	
+	void PlayPickupSound();
+	
 	UPROPERTY()
 	TObjectPtr<UInstancedStaticMeshComponent> WorldISM;
+	
+	UPROPERTY()
+	TObjectPtr<UAudioComponent> WorldAudioComp;
+	
+	FName CoinPickupTriggerParamName;
 	
 	TArray<FVector> CoinLocations;
 	TArray<int32> CoinAmounts;
