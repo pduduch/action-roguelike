@@ -9,22 +9,21 @@
 #include "Logging/StructuredLog.h"
 
 void URogueAction::StartAction_Implementation()
-{
-	bIsRunning = true;
-	
-	float GameTime = GetWorld()->TimeSeconds;
-	
-	UE_LOGFMT(LogGame, Log, "Started Action {ActionName} - {WorldTime}",
-		("ActionName", ActionName.ToString()),
-		("WorldTime", GameTime));
-	
+{	
 	URogueActionSystemComponent* ActionSystemComp = GetOwningComponent();
-	ActionSystemComp->ActiveGameplayTags.AppendTags(GrantTags);
+	ActionSystemComp->AppendActiveTags(GrantTags);
 
 	for (const TPair<FGameplayTag, float>& Cost : ActivationCost)
 	{
 		ActionSystemComp->ApplyAttributeChange(Cost.Key, -Cost.Value, EAttributeModifyType::Modifier);
 	}
+	
+	bIsRunning = true;
+	
+	float GameTime = GetWorld()->TimeSeconds;
+	UE_LOGFMT(LogGame, Log, "Started Action {ActionName} - {WorldTime}",
+		("ActionName", ActionName.ToString()),
+		("WorldTime", GameTime));
 }
 
 void URogueAction::StopAction_Implementation()
@@ -39,7 +38,7 @@ void URogueAction::StopAction_Implementation()
 	
 	CooldownUntil = GetWorld()->TimeSeconds + CooldownTime;
 	
-	GetOwningComponent()->ActiveGameplayTags.RemoveTags(GrantTags);
+	GetOwningComponent()->RemoveActiveTags(GrantTags);
 }
 
 bool URogueAction::CanStart() const
@@ -58,7 +57,7 @@ bool URogueAction::CanStart() const
 	URogueActionSystemComponent* ActionSystemComp = GetOwningComponent();
 	check(ActionSystemComp)
 	
-	if (ActionSystemComp->ActiveGameplayTags.HasAny(BlockedTags))
+	if (ActionSystemComp->GetActiveTags().HasAny(BlockedTags))
 	{
 		return false;
 	}
